@@ -65,7 +65,7 @@ function App() {
         <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
           <a href="#features" onClick={closeMenu}>为什么学橙</a>
           <a href="#docs" onClick={closeMenu}>官方文档</a>
-          <a className="nav-download" href="/download/studyjourney-latest.apk" onClick={closeMenu}>
+          <a className="nav-download" href="https://【你的域名】/download/studyjourney-latest.apk" onClick={closeMenu}>
             <Download size={16} /> 下载 App
           </a>
         </div>
@@ -77,7 +77,7 @@ function App() {
           <h1>让每一次学习<br /><span>都被看见</span></h1>
           <p>为家庭设计的 K12 音视频学习计划工具：家长导入自己的学习内容，为孩子编排每日任务，支持多孩档案与多设备同步，学习进度一目了然。</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/download/studyjourney-latest.apk">
+            <a className="button button-primary" href="https://【你的域名】/download/studyjourney-latest.apk">
               <Download size={18} /> 下载 Android 版
             </a>
             <a className="button button-light" href="#faq">了解家庭会员 <ArrowDown size={17} /></a>
@@ -115,13 +115,13 @@ function App() {
       </section>
 
       <section className="docs-section container" id="docs">
-        <div className="docs-card"><div><p className="kicker">需要了解更多？</p><h2>官方文档</h2><p className="docs-description">关于服务与隐私，我们把重要的内容都写清楚。</p></div><div className="docs-links"><a href="/legal/学橙服务使用协议.md">《学橙服务使用协议》 <ArrowUpRight size={16} /></a><a href="/legal/学橙隐私保护政策.md">《学橙隐私保护政策》 <ArrowUpRight size={16} /></a><a href="/legal/学橙儿童隐私保护政策.md">《学橙儿童隐私保护政策》 <ArrowUpRight size={16} /></a></div></div>
+        <div className="docs-card"><div><p className="kicker">需要了解更多？</p><h2>官方文档</h2><p className="docs-description">关于服务与隐私，我们把重要的内容都写清楚。</p></div><div className="docs-links"><a href="https://【你的域名】/legal/学橙服务使用协议.md">《学橙服务使用协议》 <ArrowUpRight size={16} /></a><a href="https://【你的域名】/legal/学橙隐私保护政策.md">《学橙隐私保护政策》 <ArrowUpRight size={16} /></a><a href="https://【你的域名】/legal/学橙儿童隐私保护政策.md">《学橙儿童隐私保护政策》 <ArrowUpRight size={16} /></a></div></div>
       </section>
 
       <footer className="footer container" id="faq">
         <div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark"><span /></span><span>学橙<em>StudyJourney</em></span></a><p>让每一次学习都被看见</p></div>
         <div className="membership"><span>家庭会员</span><strong>¥198<small>/年</small></strong><p>多孩档案 · 多设备同步 · 30 天趋势报告<br />（当前内测，支付功能即将上线）</p></div>
-        <div className="footer-bottom"><span>联系与反馈：support@studyjourney.cn</span><span>© 2026 学橙 · 让每一次学习都被看见</span></div>
+        <div className="footer-bottom"><span>联系与反馈：【联系邮箱】</span><span>© 2026 学橙 · 让每一次学习都被看见</span></div>
       </footer>
     </main>
   );
