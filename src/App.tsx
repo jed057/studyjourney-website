@@ -7,7 +7,9 @@ import {
   Download,
   Headphones,
   Menu,
+  Moon,
   Smartphone,
+  Sun,
   Users,
   X,
 } from 'lucide-react';
@@ -46,11 +48,22 @@ const features = [
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedMode = window.localStorage.getItem('studyjourney-theme');
+    return savedMode ? savedMode === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  });
 
   const closeMenu = () => setMenuOpen(false);
+  const toggleDarkMode = () => {
+    setDarkMode((currentMode) => {
+      const nextMode = !currentMode;
+      window.localStorage.setItem('studyjourney-theme', nextMode ? 'dark' : 'light');
+      return nextMode;
+    });
+  };
 
   return (
-    <main className="site-shell">
+    <main className={`site-shell ${darkMode ? 'theme-dark' : ''}`}>
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
 
@@ -59,9 +72,14 @@ function App() {
           <span className="brand-mark"><span /></span>
           <span>学橙<em>StudyJourney</em></span>
         </a>
-        <button className="menu-button" type="button" aria-label="打开菜单" onClick={() => setMenuOpen(!menuOpen)}>
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="nav-tools">
+          <button className="theme-toggle" type="button" aria-label={darkMode ? '切换到浅色模式' : '切换到深色模式'} onClick={toggleDarkMode}>
+            {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
+          <button className="menu-button" type="button" aria-label="打开菜单" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
         <div className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
           <a href="#features" onClick={closeMenu}>为什么学橙</a>
           <a href="#docs" onClick={closeMenu}>官方文档</a>
@@ -121,7 +139,7 @@ function App() {
       <footer className="footer container" id="faq">
         <div className="footer-brand"><a className="brand" href="#top"><span className="brand-mark"><span /></span><span>学橙<em>StudyJourney</em></span></a><p>让每一次学习都被看见</p></div>
         <div className="membership"><span>家庭会员</span><strong>¥198<small>/年</small></strong><p>多孩档案 · 多设备同步 · 30 天趋势报告<br />（当前内测，支付功能即将上线）</p></div>
-        <div className="footer-bottom"><span>联系与反馈：【联系邮箱】</span><span>© 2026 学橙 · 让每一次学习都被看见</span></div>
+        <div className="footer-bottom"><span>联系与反馈：support@studyjourney.cn</span><span>© 2026 学橙 · 让每一次学习都被看见</span></div>
       </footer>
     </main>
   );
