@@ -13,4 +13,12 @@ export default defineConfig({
   optimizeDeps: {
     exclude: ['lucide-react'],
   },
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        xuecheng: fileURLToPath(new URL('./xuecheng/index.html', import.meta.url)),
+      },
+    },
+  },
 });

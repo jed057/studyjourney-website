@@ -1,0 +1,132 @@
+import { ArrowUpRight, BookCheck, ListChecks, TrendingUp } from 'lucide-react';
+import { SiteFooter, SiteNav } from '../components/Layout';
+
+const features = [
+  {
+    icon: TrendingUp,
+    title: '输入分数，看匹配学校',
+    text: '按「5+2」区域历年录取分数线与位次，把分数换成能报的学校清单，标出冲、稳、保。',
+  },
+  {
+    icon: ListChecks,
+    title: '三年位次对比',
+    text: '同一所学校近三年的统招线、调剂线与位次放在一起看，判断趋势而不是只看一年。',
+  },
+  {
+    icon: BookCheck,
+    title: '招生计划变化',
+    text: '逐年对比招生人数与指标到校构成，计划扩了还是缩了，一眼能看出来。',
+  },
+];
+
+const sources = [
+  '成都市教育考试院公布的「5+2」区域普通高中招生计划（2023—2026）',
+  '「5+2」区域中考第二批次录取分数线与位次（2024—2026）',
+  '一分一段表（用于分数与位次换算）',
+];
+
+export default function Zhongkao() {
+  return (
+    <main className="site-shell">
+      <div className="ambient ambient-one" />
+      <div className="ambient ambient-two" />
+      <SiteNav active="zhongkao" />
+
+      <section className="hero hero-compact container" id="top">
+        <div className="hero-copy">
+          <div className="eyebrow"><span className="eyebrow-dot" /> 微信小程序 · 免费</div>
+          <h1>成都中考志愿，<br /><span>用数据说话。</span></h1>
+          <p>
+            只做一件事：把成都市教育考试院的公开数据整理成能用的形式。
+            输入分数，看到匹配的学校、三年的位次变化、招生计划的增减。
+          </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#use">
+              怎么使用 <ArrowUpRight size={17} />
+            </a>
+            <a className="button button-light" href="#source">数据来源</a>
+          </div>
+        </div>
+        <div className="zk-art" aria-label="学校匹配示意" role="img">
+          <div className="zk-card">
+            <div className="zk-score"><strong>586</strong><small>中考分数</small></div>
+            <div className="zk-rows">
+              <div className="zk-row"><span>冲</span><b>某重点中学</b><em>2025 统招 592</em></div>
+              <div className="zk-row"><span>稳</span><b>某实验中学</b><em>2025 统招 578</em></div>
+              <div className="zk-row"><span>保</span><b>某普通高中</b><em>2025 统招 561</em></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="features-section container" id="features">
+        <div className="section-heading">
+          <div>
+            <p className="kicker">不猜，不吓人</p>
+            <h2>把公开数据，<br /><span>整理成能决策的样子。</span></h2>
+          </div>
+          <p className="section-intro">
+            志愿填报最怕信息不对称。我们不预测分数线，只把已经发生的事实摆清楚。
+          </p>
+        </div>
+        <div className="feature-grid zk-features">
+          {features.map(({ icon: Icon, title, text }, i) => (
+            <article className="feature-card" key={title}>
+              <div className="feature-top">
+                <span className="feature-icon"><Icon size={22} /></span>
+                <span className="feature-number">0{i + 1}</span>
+              </div>
+              <div><h3>{title}</h3><p>{text}</p></div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="source-section container" id="source">
+        <div className="docs-card">
+          <div>
+            <p className="kicker">数据从哪来</p>
+            <h2>只用官方材料</h2>
+            <p className="docs-description">
+              所有数据来自成都市教育考试院公开文件，逐年标注年份；未覆盖的区域与批次会明确说明。
+            </p>
+          </div>
+          <ul className="source-list">
+            {sources.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="use-section container" id="use">
+        <div className="use-card">
+          <div>
+            <p className="kicker">怎么用</p>
+            <h2>微信搜索小程序「成都升学」</h2>
+            <p>
+              打开微信 → 搜索「成都升学」→ 输入分数与所在区域，即可查看匹配学校。
+              无需注册，不收集手机号。
+            </p>
+            <p className="advanced-note">
+              当前覆盖「5+2」区域第二批次；其他区域与批次陆续补充。
+            </p>
+          </div>
+          <div className="qr-placeholder" aria-label="小程序码">
+            <span>小程序码</span>
+            <small>待上传</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="disclaimer container">
+        <p>
+          免责声明：本工具为志愿填报的辅助参考，所有结论基于历史公开数据，不代表当年录取结果。
+          请以成都市教育考试院当年发布的招生政策与计划为准。
+        </p>
+      </section>
+
+      <SiteFooter />
+    </main>
+  );
+}
