@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 type Page = 'home' | 'xuecheng';
 
@@ -36,9 +36,7 @@ export function SiteNav({ active }: { active: Page }) {
             {l.label}
           </a>
         ))}
-        <a className="nav-download" href="/download/studyjourney-v2.apk" onClick={close}>
-          <Download size={16} /> 下载 App
-        </a>
+        {/* 2026-12-25 公安备案期间暂停 APK 下载入口（备案完成后再恢复） */}
       </div>
     </nav>
   );

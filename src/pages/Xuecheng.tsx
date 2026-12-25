@@ -5,7 +5,6 @@ import {
   Bot,
   Check,
   Cloud,
-  Download,
   Headphones,
   Plug,
   Smartphone,
@@ -60,12 +59,14 @@ export default function Xuecheng() {
             支持多孩档案与多设备同步，学习进度一目了然。
           </p>
           <div className="hero-actions">
-            <a className="button button-primary" href="/download/studyjourney-v2.apk">
-              <Download size={18} /> 下载 Android 版
+            <a className="button button-primary" href="#how">
+              看看能做什么 <ArrowDown size={17} />
             </a>
-            <a className="button button-light" href="#advanced">看看进阶用法 <ArrowDown size={17} /></a>
+            <a className="button button-light" href="#advanced">
+              进阶用法（MCP / Buddy）
+            </a>
           </div>
-          <div className="hero-note"><Check size={15} /> Android 8.0+ · 自有签名 APK · 应用内自动更新</div>
+          <div className="hero-note"><Check size={15} /> Android 8.0+ · 应用内自动更新</div>
         </div>
         <div className="hero-art" aria-label="学习进度预览" role="img">
           <div className="art-orbit orbit-one" />
@@ -237,18 +238,7 @@ export default function Xuecheng() {
         </div>
       </section>
 
-      <section className="download-section container" id="download">
-        <div className="download-card">
-          <div>
-            <p className="kicker">免费下载</p>
-            <h2>装在孩子的平板上，<br />今晚就能开始。</h2>
-            <p>Android 8.0 及以上 · 约 30MB · 自有签名，应用内自动更新</p>
-          </div>
-          <a className="button button-primary" href="/download/studyjourney-v2.apk">
-            <Download size={18} /> 下载最新版 APK
-          </a>
-        </div>
-      </section>
+      {/* 2026-12-25 公安备案期间暂停 APK 下载区，备案完成后再恢复 */}
 
       <SiteFooter />
     </main>
