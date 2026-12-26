@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 
-type Page = 'home' | 'xuecheng';
+type Page = 'home' | 'xuecheng' | 'parent-check' | 'skills';
 
 const links: { key: Page; href: string; label: string }[] = [
   { key: 'xuecheng', href: '/xuecheng/', label: '学橙' },
+  { key: 'parent-check', href: '/parent-check/', label: '学橙家长查' },
+  { key: 'skills', href: '/skills/', label: '技能' },
 ];
 
 export function SiteNav({ active }: { active: Page }) {
@@ -54,6 +56,8 @@ export function SiteFooter() {
       </div>
       <div className="footer-links">
         <a href="/xuecheng/">学橙</a>
+        <a href="/parent-check/">学橙家长查</a>
+        <a href="/skills/">技能</a>
         <a href="/#about">关于我们</a>
         <a href="/legal/学橙服务使用协议.md">服务协议</a>
         <a href="/legal/学橙隐私保护政策.md">隐私政策</a>

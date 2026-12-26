@@ -18,6 +18,8 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         xuecheng: fileURLToPath(new URL('./xuecheng/index.html', import.meta.url)),
+        parentCheck: fileURLToPath(new URL('./parent-check/index.html', import.meta.url)),
+        skills: fileURLToPath(new URL('./skills/index.html', import.meta.url)),
       },
     },
   },

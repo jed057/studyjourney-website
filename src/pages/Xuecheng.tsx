@@ -2,7 +2,6 @@ import {
   ArrowDown,
   ArrowUpRight,
   BarChart3,
-  Bot,
   Check,
   Cloud,
   Headphones,
@@ -177,15 +176,26 @@ export default function Xuecheng() {
               <li><Check size={14} /> 查询今日进度与完成情况</li>
             </ul>
           </article>
-          <article className="advanced-card is-soon">
-            <span className="feature-icon"><Bot size={20} /></span>
-            <span className="advanced-tag is-soon">筹备中</span>
-            <h3>Buddy 应用</h3>
+          <article className="advanced-card">
+            <span className="feature-icon feature-icon-app"><img src="/app-icon.png" alt="学橙" width={43} height={43} /></span>
+            <span className="advanced-tag">已上线</span>
+            <h3>学橙家长任务助手</h3>
+            <p className="advanced-sub">Buddy 应用 · WorkBuddy</p>
             <p>
-              正在做一个更轻的入口：把学橙的学习计划能力做成 Buddy 应用，
-              家长在对话框里说需求，计划直接落到孩子的任务表上。
+              把家里的音视频变成孩子每天的任务，自动追踪完成情况，家长随时掌握进度。
+              在对话框里说需求，计划直接落到孩子的任务表上。
             </p>
-            <p className="advanced-note">上线后会在这里公布，暂不提供下载。</p>
+            <figure className="advanced-shot">
+              <img src="/buddy-app.png" alt="学橙家长任务助手 · Buddy 应用界面截图" loading="lazy" />
+            </figure>
+            <a
+              className="advanced-link"
+              href="https://www.workbuddy.cn/share/asset/buddy?extra_from=pc&resource_type=link&shareCode=ca261226gLIy1MYu5IbvWhvDXcG4Iv&share_way=link&sig=ccpkPAwslLlqH1Vz"
+              target="_blank"
+              rel="noreferrer"
+            >
+              在 WorkBuddy 打开 <ArrowUpRight size={14} />
+            </a>
           </article>
         </div>
       </section>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, BookOpen, Compass, GraduationCap, Mail, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Compass, Mail, ShieldCheck, Sparkles } from 'lucide-react';
 import { SiteFooter, SiteNav } from '../components/Layout';
 
 /**
@@ -11,7 +11,9 @@ import { SiteFooter, SiteNav } from '../components/Layout';
  */
 type Product = {
   key: string;
-  icon: typeof BookOpen;
+  /** 产品自己的图标（图片路径）；没有时回退到 lucide 图标（占位卡用） */
+  iconImg?: string;
+  icon?: typeof BookOpen;
   title: string;
   subtitle: string;
   text: string;
@@ -22,7 +24,7 @@ type Product = {
 const products: Product[] = [
   {
     key: 'xuecheng',
-    icon: BookOpen,
+    iconImg: '/app-icon.png',
     title: '学橙',
     subtitle: '家庭学习编排',
     text: '把家里的音视频内容，编排成孩子每天能完成的学习任务。',
@@ -31,11 +33,21 @@ const products: Product[] = [
   },
   {
     key: 'parent-check',
-    icon: GraduationCap,
+    iconImg: '/parent-check-icon.png',
     title: '学橙家长查',
     subtitle: '成都中考志愿参考',
     text: '基于成都市教育考试院公开数据，帮家长看清学校与位次。',
-    status: 'soon',
+    status: 'live',
+    href: '/parent-check/',
+  },
+  {
+    key: 'skills',
+    iconImg: '/icons/product-skills.svg',
+    title: '学橙技能',
+    subtitle: 'WorkBuddy · SkillPay',
+    text: '把我们的日常分析工具做成 AI 技能：说一句话，数据取全、图做好。',
+    status: 'live',
+    href: '/skills/',
   },
   {
     key: 'more',
@@ -93,12 +105,12 @@ export default function Home() {
           <span className="section-count">{products.length} 个 / 持续增加</span>
         </div>
         <div className="product-grid">
-          {products.map(({ key, icon: Icon, title, subtitle, text, status, href }) => {
+          {products.map(({ key, iconImg, icon: Icon, title, subtitle, text, status, href }) => {
             const inner = (
               <>
                 <div className="product-head">
-                  <span className={`product-icon ${status !== 'live' ? 'is-muted' : ''}`}>
-                    <Icon size={22} />
+                  <span className={`product-icon ${iconImg ? 'has-img' : ''} ${status !== 'live' ? 'is-muted' : ''}`}>
+                    {iconImg ? <img src={iconImg} alt="" /> : Icon ? <Icon size={22} /> : null}
                   </span>
                   <span className={`product-tag ${status !== 'live' ? 'is-muted' : ''}`}>
                     {status === 'live' ? '已上线' : status === 'soon' ? '筹备中' : '敬请期待'}
